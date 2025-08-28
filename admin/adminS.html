@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <title>Max Fashion Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"rel="stylesheet"/>
+  <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="css/admin.css">
+
+
+</head>
+<body>
+
+  <aside class="sidebar" aria-label="Admin sidebar navigation">
+    <div class="toggle-btn" role="button" tabindex="0" aria-label="Toggle sidebar menu" title="Toggle sidebar">
+      <i class="bi bi-list"></i>
+    </div>
+    <nav role="navigation" aria-label="Admin navigation menu">
+      <button class="nav-link active" data-target="dashboard" aria-current="page"><i class="bi bi-speedometer2"></i><span>Dashboard</span></button>
+      <button class="nav-link" data-target="manageProducts"><i class="bi bi-box-seam"></i><span>Products</span></button>
+      <button class="nav-link" data-target="manageOrders"><i class="bi bi-card-checklist"></i><span>Orders</span></button>
+      <button class="nav-link" data-target="manageNotifications"><i class="bi bi-bell"></i><span>Notifications</span></button>
+      <button class="nav-link" data-target="manageEmployees"><i class="bi bi-people"></i><span>Employees</span></button>
+      <button class="nav-link" data-target="scheduleOffers"><i class="bi bi-calendar-event"></i><span>Offers</span></button>
+      <button class="nav-link" data-target="customerInquiries"><i class="bi bi-chat-dots"></i><span>Inquiries</span></button>
+    </nav>
+  </aside>
+
+<header>
+  <div class="logo" aria-label="Max Fashion Logo">
+    <img src="assets/logooo.jpeg" alt="Max Fashion Logo" />
+  </div>
+
+  <div style="display: flex; align-items: center; flex-grow: 1;">
+    <div class="search-bar">
+      <input type="text" placeholder="Search orders, products, inquiries..." aria-label="Search orders, products, inquiries" />
+      <i class="bi bi-search"></i>
+    </div>
+
+    <div class="header-icons" role="region" aria-label="User actions" style="margin-left: auto; display: flex; align-items: center; gap: 1.2rem;">
+      <!-- Notification icon first -->
+      <div class="notifications" role="button" tabindex="0" aria-label="View notifications">
+        <i class="bi bi-bell"></i>
+        <span class="badge" id="notifBadge">3</span>
+      </div>
+
+      <!-- Then the profile icon -->
+      <div class="admin-profile" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-label="Admin profile menu">
+        <img src="https://i.pravatar.cc/150?img=3" alt="Admin Profile Picture" />
+        <div class="profile-dropdown" id="profileDropdown" role="menu" aria-hidden="true">
+          <a href="#" role="menuitem" id="profileView">View Profile</a>
+          <a href="#" role="menuitem" id="profileSettings">Settings</a>
+          <button type="button" role="menuitem" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+  <main>
+    <!-- Dashboard overview cards -->
+    <section id="dashboard" class="admin-panel active" tabindex="0" aria-label="Dashboard Overview">
+      <h1>Dashboard Overview</h1>
+      <div class="dashboard-overview">
+        <div class="overview-card" aria-label="Total Products">
+          <h2>120</h2>
+          <p>Products</p>
+        </div>
+        <div class="overview-card" aria-label="Pending Orders">
+          <h2>35</h2>
+          <p>Pending Orders</p>
+        </div>
+        <div class="overview-card" aria-label="New Customer Inquiries">
+          <h2>7</h2>
+          <p>New Inquiries</p>
+        </div>
+        <div class="overview-card" aria-label="Scheduled Offers">
+          <h2>3</h2>
+          <p>Scheduled Offers</p>
+        </div>
+        <div class="overview-card" aria-label="Employees">
+          <h2>15</h2>
+          <p>Employees</p>
+        </div>
+      </div>
+    </section>
+
+
+     <!-- Manage Product section -->
+
+   <section id="manageProducts" class="admin-panel">
+  <h1>Manage Products</h1>
+  <p class="lead">Add, edit, or remove products from your store.</p>
+
+  <div class="tab-buttons">
+    <button class="tab-btn active" onclick="showTab('addProductTab')">Add New Product</button>
+    <button class="tab-btn" onclick="showTab('updateProductTab')">Update or Delete Product</button>
+  </div>
+
+  <div id="addProductTab" class="tab-content active">
+    <h2>Add New Product</h2>
+    <form id="addProductForm">
+      <input type="text" placeholder="Product ID" required>
+      <input type="text" placeholder="Product Name" required>
+      <input type="number" placeholder="Price (Rs)" required>
+      <textarea placeholder="Product Description" required></textarea>
+
+      <label>Available Sizes:</label>
+      <select multiple required>
+        <option>S</option>
+        <option>M</option>
+        <option>L</option>
+        <option>XL</option>
+        <option>XXL</option>
+      </select>
+
+      <label><input type="checkbox"> Mark as New Arrival</label>
+
+      <label>Upload Product Images (4 or more):</label>
+      <input type="file" multiple accept="image/*" onchange="previewAddImages(event)" required>
+      <div id="addImagePreview" class="image-preview"></div>
+
+      <button type="submit">Add Product</button>
+    </form>
+  </div>
+
+  <!-- INSIDE UPDATE PRODUCT TAB -->
+<div id="updateProductTab" class="tab-content">
+  <h2>Update or Delete Product</h2>
+  <div>
+    <input type="text" id="updateProductId" placeholder="Enter Product ID">
+    <button onclick="loadProduct()">View</button>
+  </div>
+
+  <form id="updateProductForm" style="display:none;">
+    <input type="text" id="updateProductName" placeholder="Product Name">
+    <input type="number" id="updateProductPrice" placeholder="Price (Rs)">
+    <textarea id="updateProductDescription" placeholder="Product Description"></textarea>
+
+    <label>Available Sizes:</label>
+    <select multiple id="updateProductSizes">
+      <option>S</option>
+      <option>M</option>
+      <option>L</option>
+      <option>XL</option>
+      <option>XXL</option>
+    </select>
+
+    <label><input type="checkbox" id="updateNewArrival"> Mark as New Arrival</label>
+
+    <label>Current Images:</label>
+    <div id="existingImages" class="image-preview"></div>
+
+    <label>Upload New Images (optional):</label>
+    <input type="file" multiple accept="image/*" onchange="previewUpdateImages(event)">
+    <div id="updateImagePreview" class="image-preview"></div>
+
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+      <button type="submit" style="background-color:#4CAF50;">Update Product</button>
+      <button type="button" onclick="confirmDeleteProduct()" style="background-color:#e74c3c;">Delete Product</button>
+    </div>
+  </form>
+</div>
+
+</section>
+
+
+<script>
+  function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.querySelector(`.tab-btn[onclick="showTab('${tabId}')"]`).classList.add('active');
+  }
+
+  function previewAddImages(event) {
+    const preview = document.getElementById('addImagePreview');
+    preview.innerHTML = '';
+    [...event.target.files].forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function previewUpdateImages(event) {
+    const preview = document.getElementById('updateImagePreview');
+    preview.innerHTML = '';
+    [...event.target.files].forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function loadProduct() {
+  const productId = document.getElementById('updateProductId').value.trim();
+  if (!productId) return alert('Please enter a Product ID.');
+
+  // Simulated product - replace with backend/API fetch
+  const dummyProduct = {
+    id: productId,
+    name: 'Elegant Floral Dress',
+    price: 4800,
+    description: 'Beautiful floral dress with soft cotton fabric.',
+    sizes: ['S', 'M', 'L'],
+    newArrival: true,
+    images: [
+      'https://via.placeholder.com/100',
+      'https://via.placeholder.com/100',
+      'https://via.placeholder.com/100',
+      'https://via.placeholder.com/100'
+    ]
+  };
+
+  // Fill form
+  document.getElementById('updateProductForm').style.display = 'flex';
+  document.getElementById('updateProductName').value = dummyProduct.name;
+  document.getElementById('updateProductPrice').value = dummyProduct.price;
+  document.getElementById('updateProductDescription').value = dummyProduct.description;
+  document.getElementById('updateNewArrival').checked = dummyProduct.newArrival;
+
+  const sizeOptions = document.getElementById('updateProductSizes').options;
+  for (let i = 0; i < sizeOptions.length; i++) {
+    sizeOptions[i].selected = dummyProduct.sizes.includes(sizeOptions[i].value);
+  }
+
+  const existingPreview = document.getElementById('existingImages');
+  existingPreview.innerHTML = '';
+  dummyProduct.images.forEach(imgUrl => {
+    const img = document.createElement('img');
+    img.src = imgUrl;
+    existingPreview.appendChild(img);
+  });
+
+  // Store product ID for deletion
+  document.getElementById('updateProductForm').dataset.productId = productId;
+}
+
+function confirmDeleteProduct() {
+  const productId = document.getElementById('updateProductForm').dataset.productId;
+  const confirmDelete = confirm(`Are you sure you want to delete product '${productId}'?`);
+  if (confirmDelete) {
+    deleteProduct(productId);
+  }
+}
+
+function deleteProduct(productId) {
+  // Simulate deletion – replace this with real backend logic
+  alert(`Product '${productId}' deleted successfully.`);
+  document.getElementById('updateProductForm').reset();
+  document.getElementById('updateProductForm').style.display = 'none';
+  document.getElementById('updateProductId').value = '';
+  document.getElementById('existingImages').innerHTML = '';
+  document.getElementById('updateImagePreview').innerHTML = '';
+}
+
+
+</script>
+
+
+ <!--Order Management -->
+ <section id="manageOrders" class="admin-panel px-5 py-4">
+  <h2 class="mb-4">Manage Orders</h2>
+
+  <div class="tab-buttons">
+    <button id="tabNewOrders" class="tab-btn active" onclick="activateOrderTab('new')">New Orders</button>
+    <button id="tabCompletedOrders" class="tab-btn" onclick="activateOrderTab('completed')">Completed Orders</button>
+  </div>
+
+  <!-- New Orders -->
+  <div id="orderListNew" class="tab-content active">
+    <div class="list-group">
+      <button class="list-group-item" onclick="showOrderPopup('new', 1)">Name: Imeda | Email: imedha@gmail.com</button>
+      <button class="list-group-item" onclick="showOrderPopup('new', 2)">Name: Nimal | Email: nimal@gmail.com</button>
+    </div>
+  </div>
+
+  <!-- Completed Orders -->
+  <div id="orderListCompleted" class="tab-content">
+    <div class="list-group">
+      <button class="list-group-item" onclick="showOrderPopup('completed', 3)">Name: Tharindu | Email: tharindu@gmail.com</button>
+    </div>
+  </div>
+</section>
+
+<!-- Modal for Order Details -->
+<div id="orderModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeOrderModal()">×</span>
+
+    <h4>Customer Details</h4>
+    <p><strong>Name:</strong> <span id="custName"></span></p>
+    <p><strong>Email:</strong> <span id="custEmail"></span></p>
+    <p><strong>Address:</strong> <span id="custAddress"></span></p>
+
+    <h4 class="mt-3">Ordered Products</h4>
+    <div id="productList" class="image-preview"></div>
+
+    <h4 class="mt-3">Bank Slip</h4>
+    <img id="bankSlipImg" src="" class="img-fluid" style="max-width:300px; border-radius:5px; border: 1px solid #ccc;">
+
+    <div class="mt-4 d-flex gap-3">
+      <button class="btn btn-outline-danger" onclick="confirmCancel()">Cancel Order</button>
+      <button class="btn btn-success" id="completeBtn" onclick="alert('Order marked as completed')">Mark as Completed</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+  const ordersData = {
+    new: {
+      1: {
+        name: "Imeda",
+        email: "imedha@gmail.com",
+        address: "No. 12, Colombo",
+        products: [
+          { name: "T-Shirt", id: "P1001", size: "M", qty: 2, price: 1500, image: "assets/dress2.jpg" },
+          { name: "Jeans", id: "P1002", size: "L", qty: 1, price: 3000, image: "assets/dress2.jpg" }
+        ],
+        bankSlip: "assets/dress2.jpg"
+      },
+      2: {
+        name: "Nimal",
+        email: "nimal@gmail.com",
+        address: "Galle Rd, Panadura",
+        products: [
+          { name: "Cap", id: "P1003", size: "Free", qty: 1, price: 800, image: "assets/dress2.jpg" }
+        ],
+        bankSlip: "assets/bankslip2.jpg"
+      }
+    },
+    completed: {
+      3: {
+        name: "Tharindu",
+        email: "tharindu@gmail.com",
+        address: "Kandy, Sri Lanka",
+        products: [
+          { name: "Hoodie", id: "P1004", size: "XL", qty: 1, price: 2500, image: "assets/hoodie.webp" }
+        ],
+        bankSlip: "assets/bankslip3.jpg"
+      }
+    }
+  };
+
+  function activateOrderTab(type) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+
+    document.getElementById(`tab${type.charAt(0).toUpperCase() + type.slice(1)}Orders`).classList.add('active');
+    document.getElementById(`orderList${type.charAt(0).toUpperCase() + type.slice(1)}`).classList.add('active');
+  }
+
+  function showOrderPopup(type, id) {
+    const data = ordersData[type][id];
+    if (!data) return;
+
+    document.getElementById("custName").innerText = data.name;
+    document.getElementById("custEmail").innerText = data.email;
+    document.getElementById("custAddress").innerText = data.address;
+    document.getElementById("bankSlipImg").src = data.bankSlip;
+
+    const productList = document.getElementById("productList");
+    productList.innerHTML = "";
+    data.products.forEach(p => {
+      const item = `
+        <div>
+          <img src="${p.image}" alt="${p.name}">
+          <div><strong>${p.name}</strong><br>ID: ${p.id}<br>Size: ${p.size}<br>Qty: ${p.qty}<br>Rs ${p.price}</div>
+        </div>
+      `;
+      productList.insertAdjacentHTML('beforeend', item);
+    });
+
+    document.getElementById("completeBtn").style.display = type === "new" ? "inline-block" : "none";
+    document.getElementById("orderModal").style.display = "flex";
+  }
+
+  function closeOrderModal() {
+    document.getElementById("orderModal").style.display = "none";
+  }
+
+  function confirmCancel() {
+    if (confirm("Are you sure you want to cancel this order?")) {
+      alert("Order cancelled.");
+      closeOrderModal();
+    }
+  }
+</script>
+
+
+
+    <section id="manageNotifications" class="admin-panel" tabindex="0" aria-label="Manage Notifications Section">
+      <h1>Manage Notifications</h1>
+      <p class="lead">Create and manage system notifications.</p>
+      <table>
+        <thead>
+          <tr><th>Notification ID</th><th>Message</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>#N9001</td><td>New products have been added!</td><td>2025-07-25</td><td><button>Edit</button> <button>Delete</button></td></tr>
+          <tr><td>#N9002</td><td>Flash Sale starting tomorrow!</td><td>2025-07-26</td><td><button>Edit</button> <button>Delete</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="manageEmployees" class="admin-panel" tabindex="0" aria-label="Manage Employees Section">
+      <h1>Manage Employees</h1>
+      <p class="lead">Add or update employee information.</p>
+      <table>
+        <thead>
+          <tr><th>Employee ID</th><th>Name</th><th>Role</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>#E1001</td><td>John Doe</td><td>Manager</td><td><button>Edit</button> <button>Remove</button></td></tr>
+          <tr><td>#E1002</td><td>Jane Smith</td><td>Staff</td><td><button>Edit</button> <button>Remove</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="scheduleOffers" class="admin-panel" tabindex="0" aria-label="Schedule Offers Section">
+      <h1>Schedule Offers</h1>
+      <p class="lead">Create and schedule promotional offers.</p>
+      <form style="max-width: 400px;">
+        <label for="offerName">Offer Name:</label>
+        <input id="offerName" type="text" placeholder="Summer Sale" />
+        <label for="offerStart">Start Date:</label>
+        <input id="offerStart" type="date" />
+        <label for="offerEnd">End Date:</label>
+        <input id="offerEnd" type="date" />
+        <button type="submit">Schedule Offer</button>
+      </form>
+    </section>
+
+    <section id="customerInquiries" class="admin-panel" tabindex="0" aria-label="Customer Inquiries Section">
+      <h1>Customer Inquiries</h1>
+      <p class="lead">View customer questions and messages.</p>
+      <ul id="inquiryList" aria-live="polite">
+        <li><strong>Mary:</strong> "Do you have more sizes available for the Floral Dress?"</li>
+        <li><strong>Raj:</strong> "Can I change my delivery address?"</li>
+        <li><strong>Alice:</strong> "Is the summer collection arriving soon?"</li>
+        <li><strong>David:</strong> "What is your return policy?"</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const sidebar = document.querySelector(".sidebar");
+    const toggleBtn = document.querySelector(".sidebar .toggle-btn");
+    const navLinks = document.querySelectorAll("nav button.nav-link");
+    const panels = document.querySelectorAll("section.admin-panel");
+    const notificationsIcon = document.querySelector(".notifications");
+    const notifBadge = document.getElementById("notifBadge");
+    const adminProfile = document.querySelector(".admin-profile");
+    const profileDropdown = document.getElementById("profileDropdown");
+
+    // Toggle sidebar collapsed state
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+    toggleBtn.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        sidebar.classList.toggle("collapsed");
+      }
+    });
+
+    // Navigation button click to show panel
+    function deactivateAll() {
+      navLinks.forEach(link => link.classList.remove("active"));
+      panels.forEach(panel => panel.classList.remove("active"));
+    }
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        deactivateAll();
+        link.classList.add("active");
+        const target = link.getAttribute("data-target");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // Notification icon click shows inquiries
+    notificationsIcon.addEventListener("click", () => {
+      deactivateAll();
+      // Activate inquiries nav button & panel
+      navLinks.forEach(link => {
+        if(link.getAttribute("data-target") === "customerInquiries"){
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+      document.getElementById("customerInquiries").classList.add("active");
+    });
+    notificationsIcon.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        notificationsIcon.click();
+      }
+    });
+
+    // Admin profile toggle dropdown
+    adminProfile.addEventListener("click", () => {
+      const expanded = adminProfile.getAttribute("aria-expanded") === "true";
+      adminProfile.setAttribute("aria-expanded", !expanded);
+      profileDropdown.classList.toggle("active");
+      profileDropdown.setAttribute("aria-hidden", expanded);
+    });
+    adminProfile.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        adminProfile.click();
+      }
+    });
+
+    // Close dropdown if clicking outside
+    document.addEventListener("click", e => {
+      if (!adminProfile.contains(e.target)) {
+        adminProfile.setAttribute("aria-expanded", false);
+        profileDropdown.classList.remove("active");
+        profileDropdown.setAttribute("aria-hidden", true);
+      }
+    });
+
+    // Logout button action (placeholder)
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      alert("Logging out...");
+      // Add logout logic here
+    });
+  </script>
+</body>
+</html>

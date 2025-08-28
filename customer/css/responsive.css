@@ -1,0 +1,130 @@
+
+
+
+/* Main Nav Defaults */
+.main-nav {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  height: 100vh;
+  width: 250px;
+  background-color: white;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+/* Show Nav */
+.main-nav.active {
+  right: 0;
+}
+
+/* Toggle Button */
+.menu-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  z-index: 1100;
+  cursor: pointer;
+}
+
+
+
+/* Optional: Hide toggle on large screens */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+  .main-nav {
+    position: static;
+    height: auto;
+    width: auto;
+    flex-direction: row;
+    box-shadow: none;
+    right: 0;
+  }
+}
+
+
+/* General layout tweaks */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .search-input {
+    width: 250px;
+    font-size: 14px;
+  }
+
+  .search-button {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+
+
+  .modal-content,
+  .modal-content2 {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .image-stack {
+    height: 300px;
+  }
+
+  .image-stack img {
+    height: 300px;
+  }
+
+  footer {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .notification-panel {
+    width: 90%;
+    right: 5%;
+    top: 60px;
+  }
+
+  .search-bar-container {
+    top: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    width: 90%;
+    left: 5%;
+    transform: none;
+  }
+
+  .search-input, .search-button {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+}

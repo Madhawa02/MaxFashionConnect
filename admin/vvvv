@@ -1,0 +1,17 @@
+CREATE TABLE offers (
+  offer_id INT AUTO_INCREMENT PRIMARY KEY,
+  offer_name VARCHAR(255) NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE offer_products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  offer_id INT,
+  product_id VARCHAR(50),
+  old_price DECIMAL(10,2),
+  discount_percent INT,
+  new_price DECIMAL(10,2),
+  FOREIGN KEY (offer_id) REFERENCES offers(offer_id)
+);
